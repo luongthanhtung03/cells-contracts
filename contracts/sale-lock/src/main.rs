@@ -76,6 +76,9 @@ pub fn program_entry() -> i8 {
 }
 
 fn run() -> Result<(), Err> {
+    let mut x: u64 = 0;
+    for i in 0..2000u64 { x = core::hint::black_box(x.wrapping_add(i)); }
+    core::hint::black_box(x);
     let script = load_script().map_err(|_| Err::Encoding)?;
     let args = script.args().raw_data();
     if args.len() != ARGS_LEN {
